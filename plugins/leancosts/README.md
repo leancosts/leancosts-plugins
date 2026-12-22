@@ -29,7 +29,7 @@ Once a cloud is connected, leancosts reads it on a schedule with the access you 
 
 The skills tell Claude to save the scripts and commands the server returns and to show them to you, not to run them. You run them in your own terminal, with your own cloud credentials, so they reach your cloud provider (AWS, Azure, Google Cloud or Oracle Cloud).
 
-- **remediate**: saves the script leancosts rendered for the change request. You run `./<script> --dry-run`, which prints the commands without applying them, then the script itself. The script reports its receipt to `api.leancosts.com`.
+- **remediate**: saves the script leancosts rendered for the change request. You review it and run its dry run (the `--dry-run` flag), which prints the commands without applying them, then the script itself. The script reports its receipt to `api.leancosts.com`.
 - **connect**: Claude runs one command to show which cloud identity you are signed in to (`aws sts get-caller-identity`, `az account show --query ...` or `gcloud config list account project`), then shows the grant commands for you to run.
 
 Each skill handles one item per run.

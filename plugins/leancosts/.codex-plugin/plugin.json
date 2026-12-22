@@ -1,6 +1,6 @@
 {
   "name": "leancosts",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Take one leancosts savings opportunity from the register to executed from the terminal: triage, change request, dry run, apply with your own credentials, receipt. You run the change script yourself; the leancosts tools write to your leancosts workspace (see the README).",
   "author": {
     "name": "leancosts",
