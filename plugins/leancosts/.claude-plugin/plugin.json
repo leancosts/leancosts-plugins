@@ -2,8 +2,8 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "leancosts",
   "displayName": "leancosts",
-  "version": "0.1.14",
-  "description": "Take one leancosts savings opportunity from the register to executed from the terminal: triage, change request, dry run, apply with your own credentials, receipt. Cloud changes run only from your terminal; the leancosts tools write to your leancosts workspace.",
+  "version": "0.1.15",
+  "description": "Take one leancosts savings opportunity from the register to executed from the terminal: triage, change request, dry run, apply with your own credentials, receipt. You run the change script yourself; the leancosts tools write to your leancosts workspace (see the README).",
   "author": {
     "name": "leancosts",
     "url": "https://leancosts.com"

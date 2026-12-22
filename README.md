@@ -1,6 +1,6 @@
 # leancosts plugins
 
-Skills for Claude Code and Codex that take a leancosts savings opportunity from the register to executed, and connect a cloud to its first sync, with your own cloud credentials. Cloud changes run only from your terminal, and the leancosts tools write to your leancosts workspace (see the plugin README).
+Skills for Claude Code and Codex that take a leancosts savings opportunity from the register to executed, and connect a cloud to its first sync, with your own cloud credentials. What the leancosts tools write or send is listed in the plugin README.
 
 This repository is a copy. The source lives with the product and is exported by a script; do not open pull requests here.
 

@@ -1,7 +1,7 @@
 {
   "name": "leancosts",
-  "version": "0.1.14",
-  "description": "Take one leancosts savings opportunity from the register to executed from the terminal: triage, change request, dry run, apply with your own credentials, receipt. Cloud changes run only from your terminal; the leancosts tools write to your leancosts workspace.",
+  "version": "0.1.15",
+  "description": "Take one leancosts savings opportunity from the register to executed from the terminal: triage, change request, dry run, apply with your own credentials, receipt. You run the change script yourself; the leancosts tools write to your leancosts workspace (see the README).",
   "author": {
     "name": "leancosts",
     "url": "https://leancosts.com"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "leancosts",
     "shortDescription": "Act on cloud savings from the terminal",
-    "longDescription": "Take one leancosts savings opportunity from the register to executed, and connect a cloud to its first sync, with your own cloud credentials. Cloud changes run only from your terminal; the leancosts tools write to your leancosts workspace.",
+    "longDescription": "Take one leancosts savings opportunity from the register to executed, and connect a cloud to its first sync, with your own cloud credentials. The leancosts tools write to your leancosts workspace (see the README).",
     "developerName": "leancosts",
     "category": "Productivity",
     "websiteURL": "https://leancosts.com",
