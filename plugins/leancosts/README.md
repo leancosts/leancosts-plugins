@@ -16,12 +16,12 @@ Two skills that let Claude Code act on [leancosts](https://leancosts.com), the r
 
 The plugin adds one MCP server, `https://api.leancosts.com/api/mcp`, which you sign in to with OAuth. Every leancosts step a skill takes is a call to that server's tools.
 
-The commands the skills run on your machine use your own cloud CLI, so they reach your cloud provider (AWS, Azure, Google Cloud or Oracle Cloud) with your credentials, and only after you answer yes. The remediation script then reports its receipt to `api.leancosts.com`. The plugin sends nothing anywhere else.
+Claude never executes a command or script that the server returns: it saves it and shows it, and you run it yourself with your own cloud CLI, so it reaches your cloud provider (AWS, Azure, Google Cloud or Oracle Cloud) with your credentials. The remediation script then reports its receipt to `api.leancosts.com`. The plugin sends nothing anywhere else.
 
-## What it runs on your machine
+## What runs on your machine
 
-- **remediate**: accepts the opportunity, files and approves its change request, downloads the script leancosts rendered for it, and runs `./<script> --dry-run`, which changes nothing. Only after you answer yes does it run the script with your cloud credentials. The script then posts a receipt to leancosts.
-- **connect**: reads which cloud identity you are signed in to (`aws sts get-caller-identity`, `az account show`, `gcloud config list`), shows the read-only grant commands, and runs them only after you answer yes.
+- **remediate**: accepts the opportunity, files and approves its change request, and saves the script leancosts rendered for it. You run `./<script> --dry-run` yourself, which changes nothing, then the script itself after you answer yes. The script posts a receipt to leancosts.
+- **connect**: reads which cloud identity you are signed in to (`aws sts get-caller-identity`, `az account show`, `gcloud config list`), the only commands Claude runs itself, then shows the read-only grant commands for you to run.
 
 Each skill handles one item per run and stops on any refusal.
 
