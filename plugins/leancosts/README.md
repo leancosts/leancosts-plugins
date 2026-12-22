@@ -20,17 +20,17 @@ The plugin adds one MCP server, `https://api.leancosts.com/api/mcp`, which you s
 
 The leancosts tools write to your leancosts workspace, and some act outside it:
 
-- **remediate** calls tools that record your decision on an opportunity (accept, defer, reject, resume, withdraw a won't-fix), create, submit and approve a change request, mint a receipt token scoped to that change request, and record an execution. The skill asks you before it accepts an opportunity and before the apply.
+- **remediate** calls tools that record your decision on an opportunity (accept, defer, reject, resume, withdraw a won't-fix), create, submit and approve a change request, and record an execution. The skill asks you before it accepts an opportunity.
 - **connect** calls tools that create a cloud connection (Azure, AWS or Oracle Cloud), update its setup, store an Oracle Cloud user and start a sync. For Azure, `start_azure_oauth` has leancosts create an app registration with reader role assignments in your Azure tenant once you sign in and consent. `request_admin_handoff` creates a link for your cloud admin and, when you give an address, leancosts e-mails it to them.
 
 Once a cloud is connected, leancosts reads it on a schedule with the access you granted.
 
 ## What runs on your machine
 
-The skills tell Claude to save the scripts and commands the server returns and to show them to you, not to run them. You run them in your own terminal, with your own cloud credentials, so they reach your cloud provider (AWS, Azure, Google Cloud or Oracle Cloud).
+The commands that change your cloud are run by you, in your own terminal, with your own cloud credentials, so they reach your cloud provider (AWS, Azure, Google Cloud or Oracle Cloud).
 
-- **remediate**: saves the script leancosts rendered for the change request. You review it and run its dry run (the `--dry-run` flag), which prints the commands without applying them, then the script itself. The script reports its receipt to `api.leancosts.com`.
-- **connect**: Claude runs one command to show which cloud identity you are signed in to (`aws sts get-caller-identity`, `az account show --query ...` or `gcloud config list account project`), then shows the grant commands for you to run.
+- **remediate**: Claude gives you the approved change request's page in leancosts. You download its script there, review it, run its dry run (the `--dry-run` flag), which prints the commands without applying them, then the script itself. With the report-back token from the same page, the script reports its receipt to `api.leancosts.com`.
+- **connect**: Claude runs one command to show which cloud identity you are signed in to (`aws sts get-caller-identity`, `az account show --query ...` or `gcloud config list account project`), then shows the grant commands leancosts returns for you to run.
 
 Each skill handles one item per run.
 
